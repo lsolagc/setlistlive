@@ -1,0 +1,11 @@
+<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+
+<h1>Novo usuário</h1>
+
+<%= form_with url: admin_users_path do |form| %>
+  <%= form.email_field :email_address, required: true, autofocus: true, placeholder: "Informe seu email" %><br>
+  <%= form.password_field :password, required: true, placeholder: "Escolha uma senha", maxlength: 16 %><br>
+  <%= form.password_field :password_confirmation, required: true, placeholder: "Confirme sua senha", maxlength: 16 %><br>
+  <%= form.submit "Criar usuário" %>
+<% end %>

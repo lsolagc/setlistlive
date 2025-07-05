@@ -23,6 +23,25 @@
   </head>
 
   <body>
-    <%= yield %>
+    <div class="fixed-top-bar">
+      <div>
+        <%= link_to 'Setlist Live', root_path %>
+      </div>
+      <% if Current.user %>
+        <div>
+          Shows
+        </div>
+        <div>
+          <%= link_to 'Logout', session_path, data: { turbo_method: :delete } %>
+        </div>
+      <% else %>
+        <div>
+          <%= link_to 'Login', new_session_path %>
+        </div>
+      <% end %>
+    </div>
+    <div class="content">
+      <%= yield %>
+    </div>
   </body>
 </html>

@@ -8,3 +8,27 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.fixed-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  width: 100%;
+  z-index: 1000;
+  padding: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.fixed-top-bar > div {
+  margin: 0 12px;
+}
+
+.content {
+  margin-top: 32px;
+  padding-top: 4px;
+}
