@@ -40,23 +40,23 @@
   box-sizing: border-box;
 }
 
-.songs-list {
+.songs-list, .events-list {
   width: 100%;
   max-width: 800px;
   padding: 12px;
   box-sizing: border-box;
 }
 
-.songs-list > table {
+.songs-list, .events-list > table {
   width: 100%;
 }
 
-.songs-list > th,td {
+.songs-list, .events-list > th,td {
   padding: 4px;
   text-align: center;
   width: 30%;
 }
 
-.add-song-form {
+.add-song-form, .add-event-form {
   padding: 12px;
 }

@@ -27,12 +27,15 @@
       <div>
         <%= link_to 'Setlist Live', root_path %>
       </div>
+      <div>
+        <%= link_to 'Shows', events_path %>
+      </div>
       <% if Current.user %>
         <div>
           <%= link_to 'Songs', user_songs_path %>
         </div>
         <div>
-          Shows
+          <%= link_to 'My Shows', events_path(user: Current.user) %>
         </div>
         <div>
           <%= link_to 'Logout', session_path, data: { turbo_method: :delete } %>
