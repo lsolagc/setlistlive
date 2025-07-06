@@ -9,6 +9,7 @@
       <thead>
         <tr>
           <th>Nome</th>
+          <th>Artista</th>
           <th>Local</th>
           <th>Data</th>
           <% if Current.user.present? && Current.user.events.present? %>
@@ -20,12 +21,14 @@
         <% @events.each do |event| %>
           <tr class="event-item">
             <td><%= event.name %></td>
+            <td><%= event.user.email_address %></td>
             <td><%= event.venue %></td>
             <td><%= event.start_date %></td>
             <td>
               <% if @allow_remove %>
                 <%= link_to 'Remover', events_path(event), method: :delete, data: { turbo_confirm: "Tem certeza que deseja remover?" } %>
               <% end %>
+              <%= link_to 'Ver pedidos', event_path(event) %>
             </td>
           </tr>
         <% end %>

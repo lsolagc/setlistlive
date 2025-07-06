@@ -40,18 +40,18 @@
   box-sizing: border-box;
 }
 
-.songs-list, .events-list {
+.requests-list, .songs-list, .events-list {
   width: 100%;
   max-width: 800px;
   padding: 12px;
   box-sizing: border-box;
 }
 
-.songs-list, .events-list > table {
+.requests-list, .songs-list, .events-list > table {
   width: 100%;
 }
 
-.songs-list, .events-list > th,td {
+.requests-list, .songs-list, .events-list > th,td {
   padding: 4px;
   text-align: center;
   width: 30%;

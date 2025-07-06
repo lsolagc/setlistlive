@@ -1,9 +1,11 @@
 Rails.application.routes.draw do
+  get "home/index"
+
+  resources :requests, only: [:create]
   resources :events
   namespace :admin do
     resources :users, only: [:create, :new]
   end
-  get "home/index"
   resource :session
   resources :user_songs, only: [:index, :new, :create, :destroy]
   resources :passwords, param: :token

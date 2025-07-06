@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_06_154454) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_06_213933) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_06_154454) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_events_on_user_id"
+  end
+
+  create_table "requests", force: :cascade do |t|
+    t.bigint "event_id", null: false
+    t.bigint "song_id", null: false
+    t.integer "votes", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id"], name: "index_requests_on_event_id"
+    t.index ["song_id"], name: "index_requests_on_song_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -63,6 +73,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_06_154454) do
   end
 
   add_foreign_key "events", "users"
+  add_foreign_key "requests", "events"
+  add_foreign_key "requests", "songs"
   add_foreign_key "sessions", "users"
   add_foreign_key "users_songs", "songs"
   add_foreign_key "users_songs", "users"
