@@ -1,0 +1,40 @@
+<h1>Repertório</h1>
+
+<div class="main-content">
+  <div class="songs-list">
+    <% if Current.user.songs.present? %>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Autor</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @songs.each do |song| %>
+            <tr class="song-item">
+              <td><%= song.name %></td>
+              <td><%= song.author %></td>
+              <td><%= link_to 'Remover', user_song_path(song), data: { turbo_method: :delete } %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p>Você ainda não tem músicas no seu repertório.</p>
+    <% end %>
+  </div>
+
+  <div class="add-song-form">
+    <%= form_with url: user_songs_path, method: :post do |form| %>
+      <div class="form-group">
+        <%= form.label :name, "Nome da Música" %>
+        <%= form.collection_select :song_id, Song.order(:name), :id, :name %>
+      </div>
+      <div class="form-group">
+        <%= form.submit "Adicionar Música", class: "btn btn-primary" %>
+      </div>    
+    <% end %>
+  </div>
+</div>

@@ -30,5 +30,33 @@
 
 .content {
   margin-top: 32px;
-  padding-top: 4px;
+  padding: 4px 12px 4px 12px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  box-sizing: border-box;
+}
+
+.songs-list {
+  width: 100%;
+  max-width: 800px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.songs-list > table {
+  width: 100%;
+}
+
+.songs-list > th,td {
+  padding: 4px;
+  text-align: center;
+  width: 30%;
+}
+
+.add-song-form {
+  padding: 12px;
 }
