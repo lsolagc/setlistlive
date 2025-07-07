@@ -18,11 +18,12 @@ O projeto oferece uma maneira simples de um artista cadastrar seus próximos sho
 
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/nome-do-projeto.git
-cd nome-do-projeto
+git clone git@github.com:lsolagc/setlistlive.git
+cd setlistlive
 
 # abra o VSCode
 # Inicie o projeto dentro do dev container
+# Crie o banco de dados, execute as migrações e rode rails db:seed para povoar o banco com dados básicos
 ```
 
 ## ✅ Funcionalidades implementadas
