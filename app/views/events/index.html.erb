@@ -26,7 +26,7 @@
             <td><%= event.start_date %></td>
             <td>
               <% if @allow_remove %>
-                <%= link_to 'Remover', events_path(event), method: :delete, data: { turbo_confirm: "Tem certeza que deseja remover?" } %>
+                <%= link_to 'Remover', event_path(event), data: { turbo_method: :delete } %>
               <% end %>
               <%= link_to 'Ver pedidos', event_path(event) %>
             </td>
