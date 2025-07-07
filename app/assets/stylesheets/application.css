@@ -40,23 +40,40 @@
   box-sizing: border-box;
 }
 
-.requests-list, .songs-list, .events-list {
+.requests-list > table, .songs-list > table, .events-list > table {
   width: 100%;
-  max-width: 800px;
+  max-width: 1200px;
   padding: 12px;
   box-sizing: border-box;
+  table-layout: fixed;
 }
 
-.requests-list, .songs-list, .events-list > table {
-  width: 100%;
-}
-
-.requests-list, .songs-list, .events-list > th,td {
+.requests-list th,
+.requests-list td,
+.songs-list th,
+.songs-list td,
+.events-list th,
+.events-list td {
   padding: 4px;
   text-align: center;
-  width: 30%;
+}
+
+.requests-list th,
+.songs-list th,
+.events-list th {
+  border-bottom: black solid 2px;
+}
+
+.requests-list td,
+.songs-list td,
+.events-list td {
+  border-bottom: black solid 1px;
 }
 
 .add-song-form, .add-event-form {
   padding: 12px;
+}
+
+.form-group {
+  padding: 4px;
 }

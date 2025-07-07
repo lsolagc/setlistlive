@@ -4,8 +4,12 @@
 <h1>Fazer login</h1>
 
 <%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Informe seu email", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Escolha uma senha", maxlength: 16 %><br>
+  <p class="form-group">
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Informe seu email", value: params[:email_address] %><br>
+  </p>
+  <p class="form-group">
+    <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Escolha uma senha", maxlength: 16 %><br>
+  </p>
   <%= form.submit "Fazer login" %>
 <% end %>
 <br>

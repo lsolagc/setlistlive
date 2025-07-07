@@ -8,12 +8,6 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-User.create(
-  email_address: 'test.user@local.com',
-  password: 'password',
-  password_confirmation: 'password'
-) unless User.exists?(email_address: 'test.user@local.com')
-
 songs = [
   [ "Bohemian Rhapsody", "Queen" ],
   [ "Imagine", "John Lennon" ],
@@ -120,3 +114,38 @@ songs = [
 songs.each do |name, author|
   Song.find_or_create_by!(name: name, author: author)
 end
+
+user = User.create(
+  email_address: 'test.user@local.com',
+  password: 'password',
+  password_confirmation: 'password'
+) unless User.exists?(email_address: 'test.user@local.com')
+
+user ||= User.first
+
+event = user.events.build(
+  name: 'Show da banda TestUser',
+  venue: 'Bar Localhost, número 127',
+  start_date: Time.zone.now + 1.week,
+)
+
+user.songs << Song.all.sample(10) unless user.songs.any?
+user.save!(validate: false)
+user.reload
+
+event.requests.build(
+  song: user.songs.first,
+  votes: 5
+).save!(validate: false)
+
+event.requests.build(
+  song: user.songs.second,
+  votes: 3
+).save!(validate: false)
+
+event.requests.build(
+  song: user.songs.third,
+  votes: 1
+).save!(validate: false)
+
+event.save!(validate: false)

@@ -1,15 +1,14 @@
-<p style="color: green"><%= notice %></p>
 <div>
   <%= link_to "Back to events", events_path %>
 </div>
 
 <h1>
-  Print event info here
+  <%= @decorator.formatted_title %>
 </h1>
 
 <div id="<%= dom_id @event %>" class="main-content">
 
-  <table class="requests-list">
+  <table class="requests-list" style="max-width: 800px;">
     <thead>
       <tr>
         <th>Música</th>
@@ -28,6 +27,7 @@
 
   <% if Current.user.blank? %>
     <div class="add-request-form">
+      <p style="color: green"><%= notice %></p>
       <%= form_with model: Request.new, url: requests_path, method: :post do |form| %>
         <%= form.hidden_field :event_id, value: @event.id %>
         <div class="form-group">

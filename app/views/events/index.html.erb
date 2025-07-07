@@ -1,5 +1,3 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Shows" %>
 <h1>Shows</h1>
 
@@ -9,7 +7,6 @@
       <thead>
         <tr>
           <th>Nome</th>
-          <th>Artista</th>
           <th>Local</th>
           <th>Data</th>
           <% if Current.user.present? && Current.user.events.present? %>
@@ -21,9 +18,8 @@
         <% @events.each do |event| %>
           <tr class="event-item">
             <td><%= event.name %></td>
-            <td><%= event.user.email_address %></td>
             <td><%= event.venue %></td>
-            <td><%= event.start_date %></td>
+            <td><%= EventDecorator.new(event).formatted_datetime %></td>
             <td>
               <% if @allow_remove %>
                 <%= link_to 'Remover', event_path(event), data: { turbo_method: :delete } %>
@@ -42,6 +38,7 @@
 
   <% if Current.user.present? %>
     <div class="add-event-form">
+      <p style="color: green"><%= notice %></p>
       <%= form_with model: Event.new, url: events_path, method: :post do |form| %>
         <div class="form-group">
           <%= form.label :name, "Nome" %>

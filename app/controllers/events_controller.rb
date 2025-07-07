@@ -1,6 +1,7 @@
 class EventsController < ApplicationController
   allow_unauthenticated_access only: %i[ index show ]
-  before_action :set_event, only: %i[ show edit update destroy ]
+  before_action :set_event, only: %i[ show destroy ]
+  before_action :set_decorator, only: %i[ show ]
 
   # GET /events or /events.json
   def index
@@ -17,15 +18,6 @@ class EventsController < ApplicationController
   def show
   end
 
-  # GET /events/new
-  def new
-    @event = Event.new
-  end
-
-  # GET /events/1/edit
-  def edit
-  end
-
   # POST /events or /events.json
   def create
     @event = Event.new(event_params)
@@ -36,19 +28,6 @@ class EventsController < ApplicationController
         format.json { render :show, status: :created, location: @event }
       else
         format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @event.errors, status: :unprocessable_entity }
-      end
-    end
-  end
-
-  # PATCH/PUT /events/1 or /events/1.json
-  def update
-    respond_to do |format|
-      if @event.update(event_params)
-        format.html { redirect_to @event, notice: "Event was successfully updated." }
-        format.json { render :show, status: :ok, location: @event }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @event.errors, status: :unprocessable_entity }
       end
     end
@@ -73,5 +52,9 @@ class EventsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def event_params
       params.expect(event: [ :name, :venue, :start_date, :active, :user_id ]).merge(user: Current.user)
+    end
+
+    def set_decorator
+      @decorator = EventDecorator.new(@event)
     end
 end
