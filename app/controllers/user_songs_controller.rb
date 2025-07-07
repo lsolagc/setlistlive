@@ -1,4 +1,6 @@
 class UserSongsController < ApplicationController
+  before_action :get_user
+
   def index
     @songs = Current.user.songs
   end
@@ -7,25 +9,33 @@ class UserSongsController < ApplicationController
   end
 
   def create
-    Current.user.songs << Song.find(user_song_params[:song_id])
-    if Current.user.save
+    song = Song.find(user_song_params[:song_id])
+    service = AddSongToUserService.new(user: @user, song:)
+
+    if service.call
       redirect_to user_songs_path, notice: "Song added successfully."
     else
-      redirect_to new_user_song_path, alert: "Failed to add song: #{Current.user.errors.full_messages.join(', ')}"
+      redirect_to new_user_song_path, alert: "Failed to add song: #{service.errors.join(', ')}"
     end
   end
 
   def destroy
-    song = Current.user.songs.find(user_song_params[:id])
-    if Current.user.songs.destroy(song)
+    song = @user.songs.find(user_song_params[:id])
+    service = RemoveSongFromUserService(user: @user, song:)
+
+    if service.call
       redirect_to user_songs_path, notice: "Song removed successfully."
     else
-      redirect_to user_songs_path, alert: "Failed to remove song: #{Current.user.errors.full_messages.join(', ')}"
+      redirect_to user_songs_path, alert: "Failed to remove song: #{service.errors.join(', ')}"
     end
   end
 
   private
     def user_song_params
       params.permit(:song_id, :id).merge(user: Current.user)
+    end
+
+    def get_user
+      @user = Current.user
     end
 end

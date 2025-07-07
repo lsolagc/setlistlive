@@ -2,18 +2,14 @@ class RequestsController < ApplicationController
   allow_unauthenticated_access
 
   def create
-    @event = Event.find(params.dig(:request, :event_id))
-    @song = Song.find(params.dig(:request, :song_id))
-    @request = Request.new(event: @event, song: @song)
+    event_id = params.dig(:request, :event_id)
+    song_id = params.dig(:request, :song_id)
 
-    respond_to do |format|
-      if @request.save
-        format.html { redirect_to @event, notice: "Pedido criado com sucesso." }
-        format.json { render :show, status: :created, location: @request }
-      else
-        format.html { redirect_to @event, alert: "Erro ao criar pedido." }
-        format.json { render json: @request.errors, status: :unprocessable_entity }
-      end
+    service = AddSongRequestToEventService.new(event_id:, song_id:)
+    if service.call
+      redirect_to service.event, notice: "Pedido criado com sucesso."
+    else
+      redirect_to service.event, alert: "Erro ao criar pedido: #{service.errors.join(', ')}"
     end
   end
 end
